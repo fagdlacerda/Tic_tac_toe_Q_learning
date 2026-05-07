@@ -8,15 +8,7 @@ Game::Game(){
     }
 }
 
-vector<int> Game::get_board_state(){
-    vector<int> state;
-    for(int i=0; i<9; i++){
-        state.push_back(board[i]);
-    }
-    return state;
-}
-
-void Game::printtable(){
+void Game::print_table(){
     for(int i=0; i<3; i++) {
         for(int j=0; j<3; j++){
             cout << (board[i*3+j] == 1 ? 'X' : board[i*3+j] == 2 ? 'O' : '#') << ' ';

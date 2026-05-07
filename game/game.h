@@ -1,7 +1,6 @@
 #pragma once
 #include <vector>
 #include <string>
-using namespace std;
 
 class Game{
     private:
@@ -10,12 +9,11 @@ class Game{
     public:
     Game();
 
-    void printtable();
+    void print_table();
     int check_winner();
     bool validplay(int n);
-    void make_move(int player, int n);
+    std::vector<int> get_valid_moves();
     bool is_draw();
-    vector<int> get_valid_moves();
-    vector<int> get_board_state();
-    string string_state();
+    void make_move(int player, int n);
+    std::string string_state();
 };

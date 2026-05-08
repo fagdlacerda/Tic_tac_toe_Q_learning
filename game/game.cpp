@@ -1,6 +1,5 @@
 #include <iostream>
 #include "game.h"
-using namespace std;
 
 Game::Game(){
     for(int i=0; i<9; i++){
@@ -11,13 +10,19 @@ Game::Game(){
 void Game::print_table(){
     for(int i=0; i<3; i++) {
         for(int j=0; j<3; j++){
-            cout << (board[i*3+j] == 1 ? 'X' : board[i*3+j] == 2 ? 'O' : '#') << ' ';
+            std::cout << (board[i*3+j] == 1 ? 'X' : board[i*3+j] == 2 ? 'O' : '#') << ' ';
         }
-        cout<<'\n';
+        std::cout<<'\n';
     }
 }
 
-int Game::check_winner(){
+int Game::check_finish(){
+    /*
+    return 0 if game not finished
+    return 1 if player 1 wins
+    return 2 if player 2 wins
+    return 3 if draw
+    */
     for(int i=0; i<3; i++) {
         int ff = 0, ss = 0;
         for(int j=0; j<3; j++){
@@ -64,30 +69,28 @@ int Game::check_winner(){
         }
     }
 
-    return 0;
+    for(int i=0; i<9; i++){
+        if(board[i] == 0) return 3; // Draw
+    }
+
+    return 0; // Game not finished
 }
 
-bool Game::validplay(int n){
+bool Game::valid_play(int n){
     return (n>=0 && n<9 && board[n] == 0);
 }
 
-vector<int> Game::get_valid_moves(){
-    vector<int> valid_moves;
+std::vector<int> Game::get_valid_moves(){
+    std::vector<int> valid_moves;
     for(int i=0; i<9; i++){
         if(board[i] == 0) valid_moves.push_back(i);
     }
     return valid_moves;
 }
 
-bool Game::is_draw(){
-    for(int i=0; i<9; i++){
-        if(board[i] == 0) return 0;
-    }
-    return 1;
-}
-
-void Game::make_move(int player, int n){
-
+void Game::make_move(int player){
+    std::vector<int> valid_moves = get_valid_moves();
+    int n = 
     if(player == 1){
         board[n] = 1;
     }
@@ -96,10 +99,10 @@ void Game::make_move(int player, int n){
     }
 }
 
-string Game::string_state(){
-    string state = "";
+std::string Game::state(){
+    std::string state = "";
     for(int i=0; i<9; i++){
-        state += to_string(board[i]);
+        state += std::to_string(board[i]);
     }
     return state;
 }

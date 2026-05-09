@@ -1,12 +1,6 @@
 #include <iostream>
 #include "game.h"
 
-Game::Game(){
-    for(int i=0; i<9; i++){
-        board[i] = 0;
-    }
-}
-
 void Game::print_table(){
     for(int i=0; i<3; i++) {
         for(int j=0; j<3; j++){
@@ -17,63 +11,16 @@ void Game::print_table(){
 }
 
 int Game::check_finish(){
-    /*
-    return 0 if game not finished
-    return 1 if player 1 wins
-    return 2 if player 2 wins
-    return 3 if draw
-    */
-    for(int i=0; i<3; i++) {
-        int ff = 0, ss = 0;
-        for(int j=0; j<3; j++){
-            if(board[j*3+i] == 1) ff++;
-            else if(board[j*3+i] == 2) ss++;
-        }
-        if(ff==3){
-            return 1;
-        }
-        if(ss==3) {
-            return 2;
-        }
+    for(int i=0; i<3; i++){
+        if(col[i] == 3) return 1;
+        if(col[i] == -3) return 2;
+        if(row[i] == 3) return 1;
+        if(row[i] == -3) return 2;
     }
-
-    for(int i=0; i<3; i++) {
-        int ff = 0, ss = 0;
-        for(int j=0; j<3; j++){
-            if(board[i*3+j] == 1) ff++;
-            else if(board[i*3+j] == 2) ss++;
-        }
-        if(ff==3){
-            return 1;
-        }
-        if(ss==3) {
-            return 2;
-        }
-    }
-
-    if(board[4] == 1){
-        if(board[0] == board[4] && board[4] == board[8]){
-            return 1;
-        }
-        if(board[2] == board[4] && board[4] == board[6]){
-            return 1;   
-        }
-    }
-
-    if(board[4] == 2){
-        if(board[0] == board[4] && board[4] == board[8]){
-            return 2;
-        }
-        if(board[2] == board[4] && board[4] == board[6]){
-            return 2;
-        }
-    }
-
-    for(int i=0; i<9; i++){
-        if(board[i] == 0) return 3; // Draw
-    }
-
-    return 0; // Game not finished
+    if(board[0] == board[4] && board[4] == board[8] && board[4]) return board[4];
+    if(board[2] == board[4] && board[4] == board[6] && board[4]) return board[4];
+    if(play == 9) return 3;
+    return 0;
 }
 
 bool Game::valid_play(int n){
@@ -88,21 +35,34 @@ std::vector<int> Game::get_valid_moves(){
     return valid_moves;
 }
 
-void Game::make_move(int player){
-    std::vector<int> valid_moves = get_valid_moves();
-    int n = 
+void Game::make_move(int player, int n){
     if(player == 1){
         board[n] = 1;
+        col[n%3]++;
+        row[n/3]++;
     }
     else{
         board[n] = 2;
+        col[n%3]--;
+        row[n/3]--;
     }
+    play++;
 }
 
-std::string Game::state(){
-    std::string state = "";
+int Game::state(int player){
+    int tmp = 0;
+    int aux = 1;
     for(int i=0; i<9; i++){
-        state += std::to_string(board[i]);
+        tmp += aux * board[i];
+        aux *= 3;
     }
-    return state;
+    if(player == 2) tmp += 19683;
+    return tmp;
+}
+
+void Game::reset(){
+    col.assign(3, 0);
+    row.assign(3, 0);
+    board.assign(9, 0);
+    play = 0;
 }

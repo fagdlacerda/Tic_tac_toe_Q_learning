@@ -5,7 +5,7 @@
 int Agent::choose_action(Game &game, Brain &brain, int player) {
     double play = rand() / (double)RAND_MAX;
     std::vector<int> valid_plays = game.get_valid_moves();
-    if(play <= epsilon) return move(valid_plays);
+    if(play < epsilon) return move(valid_plays);
     valid_plays = brain.best_action(game, player);
     return move(valid_plays);
 }

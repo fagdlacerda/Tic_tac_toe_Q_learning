@@ -91,22 +91,6 @@ Alem de que ele guarda estados para jogos onde o agent inicia, e jogos onde o ag
 
 ## Estrutura de Diretórios
 
-.
-├── agent/
-│   ├── agent.h
-│   └── agent.cpp
-├── brain/
-│   ├── brain.h
-│   ├── brain.cpp
-│   └── knowledge.txt
-├── game/
-│   ├── game.h
-│   └── game.cpp
-├── main.cpp
-├── jogar.cpp
-├── Makefile
-└── README.md
-
 - **agent/**: implementação do agente responsável pela escolha das jogadas.
 - **brain/**: implementação do sistema de aprendizado e armazenamento do conhecimento adquirido.
 - **game/**: implementação das regras e do funcionamento do jogo da velha.
